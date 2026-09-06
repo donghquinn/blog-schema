@@ -9,6 +9,7 @@ erDiagram
     TAGS ||--o{ POST_TAGS : has
     POSTS ||--o{ COMMENTS : has
     COMMENTS ||--o{ COMMENTS : "replies to"
+    MEDIA ||--o{ SITE_SETTINGS : "banner/avatar"
 
     USERS {
         bigint id PK
@@ -83,5 +84,14 @@ erDiagram
         text content
         comment_status status
         timestamptz created_at
+        timestamptz updated_at
+    }
+
+    SITE_SETTINGS {
+        smallint id PK
+        text title
+        text tagline
+        bigint banner_media_id FK
+        bigint avatar_media_id FK
         timestamptz updated_at
     }

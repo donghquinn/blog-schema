@@ -150,4 +150,22 @@ CREATE TRIGGER trg_comments_updated_at
   BEFORE UPDATE ON comments
   FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 
+-- ============================================================
+-- site_settings (singleton: site-wide branding, not tied to any one user)
+-- ============================================================
+CREATE TABLE site_settings (
+  id               SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  title            TEXT NOT NULL DEFAULT 'The Blog',
+  tagline          TEXT,
+  banner_media_id  BIGINT REFERENCES media(id) ON DELETE SET NULL,
+  avatar_media_id  BIGINT REFERENCES media(id) ON DELETE SET NULL,
+  updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+INSERT INTO site_settings (id) VALUES (1);
+
+CREATE TRIGGER trg_site_settings_updated_at
+  BEFORE UPDATE ON site_settings
+  FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
 COMMIT;

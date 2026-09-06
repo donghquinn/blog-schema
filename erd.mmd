@@ -1,0 +1,87 @@
+erDiagram
+    USERS ||--o{ POSTS : authors
+    USERS ||--o{ MEDIA : uploads
+    USERS ||--o{ COMMENTS : writes
+    CATEGORIES ||--o{ POSTS : categorizes
+    CATEGORIES ||--o{ CATEGORIES : "parent of"
+    MEDIA ||--o{ POSTS : "cover image"
+    POSTS ||--o{ POST_TAGS : has
+    TAGS ||--o{ POST_TAGS : has
+    POSTS ||--o{ COMMENTS : has
+    COMMENTS ||--o{ COMMENTS : "replies to"
+
+    USERS {
+        bigint id PK
+        citext email UK
+        citext username UK
+        text password_hash
+        text display_name
+        text bio
+        text avatar_url
+        user_role role
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    CATEGORIES {
+        bigint id PK
+        bigint parent_id FK
+        text name
+        text slug UK
+        text description
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    TAGS {
+        bigint id PK
+        text name
+        text slug UK
+        timestamptz created_at
+    }
+
+    MEDIA {
+        bigint id PK
+        bigint uploader_id FK
+        text url
+        text filename
+        text mime_type
+        bigint size_bytes
+        text alt_text
+        timestamptz created_at
+    }
+
+    POSTS {
+        bigint id PK
+        bigint author_id FK
+        bigint category_id FK
+        bigint cover_media_id FK
+        text title
+        text slug UK
+        text excerpt
+        text content
+        post_status status
+        bigint view_count
+        timestamptz published_at
+        timestamptz created_at
+        timestamptz updated_at
+        tsvector search_vector
+    }
+
+    POST_TAGS {
+        bigint post_id "PK, FK"
+        bigint tag_id "PK, FK"
+    }
+
+    COMMENTS {
+        bigint id PK
+        bigint post_id FK
+        bigint parent_id FK
+        bigint user_id FK
+        text author_name
+        citext author_email
+        text content
+        comment_status status
+        timestamptz created_at
+        timestamptz updated_at
+    }

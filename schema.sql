@@ -76,6 +76,9 @@ CREATE TABLE media (
   filename     TEXT NOT NULL,
   mime_type    TEXT NOT NULL,
   size_bytes   BIGINT NOT NULL,
+  gateway_path TEXT,  -- path on the media gateway; NULL for pre-gateway local-disk rows
+  hls_url      TEXT,  -- public HLS master playlist URL, once a video is transcoded
+  hls_status   TEXT CHECK (hls_status IN ('pending', 'ready', 'failed')),
   alt_text     TEXT,
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
